@@ -4,10 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "",
+    "build": "",
+    "format": "prettier --write \"{apps,libs}/**/*.{ts,tsx,js,jsx,json}\" --ignore-path .gitignore",
+    "format:check": "bun run format -- --check",
+    "format:write": "bun run format -- --write"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.19.0"
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "packageManager": "bun@1.2.22",
+  "devDependencies": {
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "nx": "22.0.1"
+  }
 }
