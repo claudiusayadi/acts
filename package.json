@@ -4,11 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "",
-    "build": "",
-    "format": "prettier --write \"{apps,libs}/**/*.{ts,tsx,js,jsx,json}\" --ignore-path .gitignore",
-    "format:check": "bun run format -- --check",
-    "format:write": "bun run format -- --write"
+    "dev": "bun nx run-many -t dev",
+    "build": "bun nx run-many -t build",
+    "format": "bunx prettier  \"{apps,libs}/**/*.{ts,tsx,js,jsx,json}\" --ignore-path .gitignore",
+    "format:write": "bun run format --write",
+    "lint": "bun nx run-many -t eslint",
+    "validate": "bun format:write && bun lint",
+    "prepare": "husky install"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +22,7 @@
   "packageManager": "bun@1.2.22",
   "devDependencies": {
     "prettier-plugin-organize-imports": "^4.3.0",
-    "nx": "22.0.1"
+    "nx": "22.0.1",
+    "husky": "^8.0.0"
   }
 }
